@@ -93,7 +93,7 @@ for (const x of EXTRA.items || []) {
 }
 for (const o of offers) catId(o.cat);
 
-const out = `<?xml version="1.0" encoding="UTF-8"?>
+const render = (list) => `<?xml version="1.0" encoding="UTF-8"?>
 <yml_catalog date="${new Date().toISOString().slice(0, 16).replace('T', ' ')}">
   <shop>
     <name>Патрики Паб</name>
@@ -103,10 +103,10 @@ const out = `<?xml version="1.0" encoding="UTF-8"?>
 ${[...catIds].map(([n, i]) => `      <category id="${i}">${xml(n)}</category>`).join('\n')}
     </categories>
     <offers>
-${offers.map((o) => `      <offer id="${xml(o.id)}"${o.hidden ? ' available="unknown"' : ''}>
+${list.map((o) => `      <offer id="${xml(o.id)}"${o.hidden ? ' available="unknown"' : ''}>
         <name>${xml(o.name)}</name>
         <vendor>Патрики Паб</vendor>
-        <price>${Math.round(Number(o.price) || 0)}</price>
+        <price${o.from ? ' from="true"' : ''}>${Math.round(Number(o.price) || 0)}</price>
         <currencyId>RUB</currencyId>
         <categoryId>${catId(o.cat)}</categoryId>${o.picture ? `
         <picture>${xml(o.picture)}</picture>` : ''}${o.desc ? `
@@ -117,7 +117,18 @@ ${offers.map((o) => `      <offer id="${xml(o.id)}"${o.hidden ? ' available="unk
 </yml_catalog>
 `;
 // дату не меняем, если состав фида тот же — чтобы не было лишних коммитов каждые 30 минут
-const target = join(ROOT, 'yandex.yml');
 const strip = (s) => s.replace(/<yml_catalog date="[^"]*">/, '');
-if (!existsSync(target) || strip(readFileSync(target, 'utf8')) !== strip(out)) writeFileSync(target, out);
+const save = (file, text) => {
+  const target = join(ROOT, file);
+  if (!existsSync(target) || strip(readFileSync(target, 'utf8')) !== strip(text)) writeFileSync(target, text);
+};
+save('yandex.yml', render(offers));
 console.log(`yandex.yml: ${offers.length} позиций (${offers.filter((o) => o.picture).length} с фото, ${offers.filter((o) => o.hidden).length} скрыто), категорий ${catIds.size}`);
+
+// Отдельный фид для 2ГИС (Товары и услуги → По ссылке → .../2gis.yml):
+// тот же состав, но с правками из EXTRA.gis2 по названию позиции —
+// { "Техасский брискет": { "price": 990, "from": true } } → в 2ГИС цена «от 990 ₽».
+const gis2 = EXTRA.gis2 || {};
+const gisOffers = offers.map((o) => (gis2[o.name] ? { ...o, ...gis2[o.name] } : o));
+save('2gis.yml', render(gisOffers));
+console.log(`2gis.yml: правки для ${Object.keys(gis2).filter((n) => offers.some((o) => o.name === n)).length} позиций`);
