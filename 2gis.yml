@@ -633,14 +633,6 @@
         <categoryId>9</categoryId>
         <picture>https://avatars.mds.yandex.net/get-sprav-products/1424222/2a00000195c9bb3244d8a0b8ee4db6a76495/orig</picture>
       </offer>
-      <offer id="smelt" available="unknown">
-        <name>Корюшка</name>
-        <vendor>Патрики Паб</vendor>
-        <price>680</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>5</categoryId>
-        <picture>https://avatars.mds.yandex.net/get-sprav-products/4078836/2a0000019d90fd4fac0a12c53a782d8b8d1f/orig</picture>
-      </offer>
     </offers>
   </shop>
 </yml_catalog>

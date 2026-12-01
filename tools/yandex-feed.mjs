@@ -129,6 +129,7 @@ console.log(`yandex.yml: ${offers.length} позиций (${offers.filter((o) =>
 // тот же состав, но с правками из EXTRA.gis2 по названию позиции —
 // { "Техасский брискет": { "price": 990, "from": true } } → в 2ГИС цена «от 990 ₽».
 const gis2 = EXTRA.gis2 || {};
-const gisOffers = offers.map((o) => (gis2[o.name] ? { ...o, ...gis2[o.name] } : o));
+// 2ГИС не понимает available="unknown" и показывает такие позиции — скрытые в фид 2ГИС не берём.
+const gisOffers = offers.filter((o) => !o.hidden).map((o) => (gis2[o.name] ? { ...o, ...gis2[o.name] } : o));
 save('2gis.yml', render(gisOffers));
 console.log(`2gis.yml: правки для ${Object.keys(gis2).filter((n) => offers.some((o) => o.name === n)).length} позиций`);
