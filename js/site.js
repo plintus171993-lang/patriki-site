@@ -10,6 +10,13 @@ import { KINDS, pageTitle, METRIKA_ID, hoursText, VENUE_PAGES, galleryHtml, link
 const metrika = (...a) => { try { window.ym?.(METRIKA_ID, ...a); } catch { /* блокировщик рекламы */ } };
 const goal = (name, params) => metrika('reachGoal', name, params);
 let metrikaLast = null; // первый просмотр отправляем сами (в init стоит defer:true)
+// Цели для Директа: звонок (tel:) и маршрут (ссылка на Яндекс Карты с rtext / карточку организации)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href]'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.startsWith('tel:')) goal('phone_click');
+  else if (/yandex\.ru\/maps|2gis\.ru/.test(h)) goal('route_click');
+}, true);
 
 /* ---------- утилиты ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
