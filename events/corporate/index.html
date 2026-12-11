@@ -20,16 +20,52 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Банкеты и аренда зала","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/events/"},{"@type":"ListItem","position":3,"name":"Корпоратив","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/events/corporate/"}]},{"@type":"Service","name":"Корпоратив в пабе на Петроградке","description":"Корпоратив в ирландском пабе «Патрики» на Петроградской стороне: зал до 80 гостей и VIP-зал, меню из смокера под бюджет, проектор и экран, настольный футбол, работаем до 2–4 ночи. Банкет от 9 900 ₽, документы для юрлиц.","areaServed":"Санкт-Петербург","provider":[{"@id":"https://xn----8sbemauele6bmft5j.xn--p1ai/#petrogradka"},{"@id":"https://xn----8sbemauele6bmft5j.xn--p1ai/#murino"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько гостей вмещает паб?","acceptedAnswer":{"@type":"Answer","text":"Основной зал — до 80 гостей, для компании поменьше есть VIP-зал. Можно взять стол, часть зала или закрыть весь паб."}},{"@type":"Question","name":"Сколько стоит корпоратив?","acceptedAnswer":{"@type":"Answer","text":"Банкет — от 9 900 ₽. Точную смету считаем под число гостей, день недели и бюджет на человека: пришлите заявку — менеджер предложит 2–3 варианта меню."}},{"@type":"Question","name":"Какое будет меню?","acceptedAnswer":{"@type":"Answer","text":"Банкетные сеты из нашего смокера: техасский брискет, рёбра, копчёные крылья, микс BBQ, закуски к пиву, горячее и салаты. Пиво — на кранах, есть настойки и винная карта."}},{"@type":"Question","name":"Что есть кроме еды?","acceptedAnswer":{"@type":"Answer","text":"Большой экран с проектором — для презентации, видео или матча, телевизор у бара, настольный футбол и настольные игры. Музыка — ваш плейлист или живая, обсудим."}},{"@type":"Question","name":"До скольких можно гулять?","acceptedAnswer":{"@type":"Answer","text":"В воскресенье–четверг паб работает до 02:00, в пятницу и субботу — до 04:00."}},{"@type":"Question","name":"Работаете с юрлицами?","acceptedAnswer":{"@type":"Answer","text":"Да: договор, счёт и закрывающие документы на ООО «ПАТРИККИ ПАБ» для вашей бухгалтерии."}},{"@type":"Question","name":"Как забронировать на декабрь?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку на этой странице или позвоните +7 963 302-75-95. Декабрьские пятницы и субботы разбирают первыми — лучше бронировать заранее."}}]}]}</script>
-<!-- Яндекс.Метрика -->
+<!-- Cookie и Яндекс Метрика: счётчик запускается только после согласия гостя («Принять» в баннере) -->
 <script>
-(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
-for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=114362474","ym");
-ym(114362474,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,defer:true});
+(function () {
+  var KEY = 'patriki.cookie', ID = 114362474;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* память недоступна */ } }
+  function load(hit) {
+    if (window.ym) return;
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id="+ID,"ym");
+    ym(ID,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,defer:true});
+    // согласие дали уже на странице — просмотр отправляем сами (при загрузке это делает js/site.js)
+    if (hit) ym(ID, 'hit', location.href, { title: document.title, referer: document.referrer });
+  }
+  function clearYm() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim(); if (n.indexOf('_ym') !== 0) return;
+      ['', location.hostname, '.' + location.hostname].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+  function hide() { var b = document.getElementById('ck'); if (b) b.remove(); }
+  function show() {
+    if (document.getElementById('ck')) return;
+    var b = document.createElement('div');
+    b.id = 'ck'; b.className = 'ck'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Согласие на cookie');
+    b.innerHTML = '<p>Мы используем cookie для работы сайта и аналитики. <a href="/cookies/">Подробнее</a></p>'
+      + '<div class="ck-btns"><button type="button" data-ck="no">Отказаться</button><button type="button" class="ok" data-ck="all">Принять</button></div>';
+    b.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-ck'); if (!v) return;
+      var was = get();
+      set(v === 'all' ? 'all' : 'necessary'); hide();
+      if (v === 'all') load(true);
+      else if (was === 'all') { clearYm(); location.reload(); } // отозвали согласие — выключаем уже запущенную Метрику
+    });
+    document.body.appendChild(b);
+  }
+  window.patrikiCookies = show; // «Настройки cookie» в подвале
+  if (get() === 'all') load(false);
+  else if (!get()) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
+})();
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114362474" style="position:absolute;left:-9999px" alt=""></div></noscript>
-<!-- /Яндекс.Метрика -->
+<!-- /Cookie и Яндекс Метрика -->
 </head>
 <body>
 <a class="sr-only" href="#app">К содержимому</a>
@@ -102,7 +138,9 @@ ym(114362474,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:tr
       <span>
         <a href="https://patrikipab.ru/legal/#privacy" target="_blank" rel="noopener">Политика обработки персональных данных</a> ·
         <a href="https://patrikipab.ru/legal/#offer" target="_blank" rel="noopener">Оферта</a> ·
-        <a href="https://patrikipab.ru/legal/#payment" target="_blank" rel="noopener">Оплата и возврат</a>
+        <a href="https://patrikipab.ru/legal/#payment" target="_blank" rel="noopener">Оплата и возврат</a> ·
+        <a href="/cookies/">Политика cookie</a> ·
+        <a href="#" onclick="window.patrikiCookies&&patrikiCookies();return false">Настройки cookie</a>
       </span>
       <span>Чрезмерное употребление алкоголя вредит вашему здоровью. 18+</span>
     </div>

@@ -20,16 +20,52 @@
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Новости и акции","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/news/"},{"@type":"ListItem","position":3,"name":"Новогодний корпоратив: −10% при брони до 20 декабря","item":"https://xn----8sbemauele6bmft5j.xn--p1ai/news/abaf7020-828a-47eb-914f-7874e670f459/"}]},{"@type":"NewsArticle","headline":"Новогодний корпоратив: −10% при брони до 20 декабря","datePublished":"2026-11-29T11:48:31.534812+00:00","dateModified":"2026-12-09T15:43:23.531188+00:00","publisher":{"@type":"Organization","name":"Патрики Паб","logo":{"@type":"ImageObject","url":"https://xn----8sbemauele6bmft5j.xn--p1ai/img/icon-512.png"}}}]}</script>
-<!-- Яндекс.Метрика -->
+<!-- Cookie и Яндекс Метрика: счётчик запускается только после согласия гостя («Принять» в баннере) -->
 <script>
-(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
-for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=114362474","ym");
-ym(114362474,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,defer:true});
+(function () {
+  var KEY = 'patriki.cookie', ID = 114362474;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* память недоступна */ } }
+  function load(hit) {
+    if (window.ym) return;
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id="+ID,"ym");
+    ym(ID,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,defer:true});
+    // согласие дали уже на странице — просмотр отправляем сами (при загрузке это делает js/site.js)
+    if (hit) ym(ID, 'hit', location.href, { title: document.title, referer: document.referrer });
+  }
+  function clearYm() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim(); if (n.indexOf('_ym') !== 0) return;
+      ['', location.hostname, '.' + location.hostname].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+  function hide() { var b = document.getElementById('ck'); if (b) b.remove(); }
+  function show() {
+    if (document.getElementById('ck')) return;
+    var b = document.createElement('div');
+    b.id = 'ck'; b.className = 'ck'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Согласие на cookie');
+    b.innerHTML = '<p>Мы используем cookie для работы сайта и аналитики. <a href="/cookies/">Подробнее</a></p>'
+      + '<div class="ck-btns"><button type="button" data-ck="no">Отказаться</button><button type="button" class="ok" data-ck="all">Принять</button></div>';
+    b.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-ck'); if (!v) return;
+      var was = get();
+      set(v === 'all' ? 'all' : 'necessary'); hide();
+      if (v === 'all') load(true);
+      else if (was === 'all') { clearYm(); location.reload(); } // отозвали согласие — выключаем уже запущенную Метрику
+    });
+    document.body.appendChild(b);
+  }
+  window.patrikiCookies = show; // «Настройки cookie» в подвале
+  if (get() === 'all') load(false);
+  else if (!get()) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
+})();
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114362474" style="position:absolute;left:-9999px" alt=""></div></noscript>
-<!-- /Яндекс.Метрика -->
+<!-- /Cookie и Яндекс Метрика -->
 </head>
 <body>
 <a class="sr-only" href="#app">К содержимому</a>
@@ -95,7 +131,9 @@ ym(114362474,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:tr
       <span>
         <a href="https://patrikipab.ru/legal/#privacy" target="_blank" rel="noopener">Политика обработки персональных данных</a> ·
         <a href="https://patrikipab.ru/legal/#offer" target="_blank" rel="noopener">Оферта</a> ·
-        <a href="https://patrikipab.ru/legal/#payment" target="_blank" rel="noopener">Оплата и возврат</a>
+        <a href="https://patrikipab.ru/legal/#payment" target="_blank" rel="noopener">Оплата и возврат</a> ·
+        <a href="/cookies/">Политика cookie</a> ·
+        <a href="#" onclick="window.patrikiCookies&&patrikiCookies();return false">Настройки cookie</a>
       </span>
       <span>Чрезмерное употребление алкоголя вредит вашему здоровью. 18+</span>
     </div>
