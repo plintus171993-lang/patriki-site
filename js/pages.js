@@ -117,6 +117,8 @@ export const PAGES = {
     desc: 'Акции, события, трансляции и новости ирландского паба «Патрики» на Петроградской стороне и в Мурино.' },
   '/contacts': { title: 'Контакты и адреса: ул. Куйбышева, 33/8 и Мурино — Патрики Паб',
     desc: 'Как найти паб «Патрики»: Петроградка — ул. Куйбышева, 33/8; Мурино — Екатерининская ул., 16/5. каждый день с 12:00, в пятницу и субботу до 04:00, телефон +7 963 302-75-95, карта и маршрут.' },
+  '/cookies': { title: 'Политика cookie — Патрики Паб',
+    desc: 'Какие cookie использует сайт паба «Патрики», зачем нужна Яндекс Метрика и как отказаться от аналитики.' },
   // служебные — закрыты от индексации
   '/login': { title: 'Вход по номеру телефона — Патрики Паб', noindex: true },
   '/account': { title: 'Личный кабинет — Патрики Паб', noindex: true },
@@ -164,3 +166,21 @@ export function faqHtml(faq, esc) {
   return faq?.length ? `<section class="stack" style="gap:12px"><h2 class="h2">Частые вопросы</h2>${faq.map(([q, a]) => `<details class="card faq"><summary class="h3" style="font-size:19px;cursor:pointer">${esc(q)}</summary><p style="margin:10px 0 0;color:var(--text-2)">${esc(a)}</p></details>`).join('')}</section>` : '';
 }
 export const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
+/** Страница «Политика cookie» — одна и та же при сборке (tools/build.mjs) и в браузере (js/site.js). */
+export function cookiesPage(L) {
+  return `<div class="wrap page" style="max-width:860px"><div class="stack" style="gap:8px"><span class="eyebrow accent">Документы</span><h1 class="h1">Политика cookie</h1>
+    <p class="lead">Редакция от 11.12.2026. Здесь — какие cookie использует сайт веселый-патрик.рф, зачем они нужны и как от них отказаться.</p></div>
+  <section class="card stack" style="gap:10px"><h2 class="h3">Что такое cookie</h2>
+    <p>Cookie — небольшие файлы, которые сайт сохраняет в вашем браузере. Похожим образом работает локальное хранилище браузера (localStorage). Ниже мы называем cookie и то, и другое.</p></section>
+  <section class="card stack" style="gap:10px"><h2 class="h3">Необходимые</h2>
+    <p>Без них сайт не работает: корзина и оформление заказа, бронь стола, вход в личный кабинет по номеру телефона, ваш выбор в баннере cookie. Эти данные хранятся только в вашем браузере, для аналитики и рекламы не используются, и согласие на них не требуется.</p></section>
+  <section class="card stack" style="gap:10px"><h2 class="h3">Аналитические — только с вашего согласия</h2>
+    <p>Сервис Яндекс Метрика (ООО «ЯНДЕКС», данные хранятся в России). Он помогает понять, какие страницы полезны гостям и откуда они приходят: поиск, карты, реклама. Метрика получает сведения о посещении: адрес страницы, источник перехода, IP-адрес, тип устройства и браузера, действия на странице, в том числе запись прокрутки и кликов (Вебвизор).</p>
+    <p>Метрика включается, только если вы нажали «Принять» в баннере. Если вы нажали «Отказаться» или ничего не выбрали, Метрика не запускается.</p></section>
+  <section class="card stack" style="gap:10px"><h2 class="h3">Как изменить выбор</h2>
+    <p>Нажмите <a href="#" onclick="window.patrikiCookies&&patrikiCookies();return false">«Настройки cookie»</a> (ссылка есть и внизу каждой страницы) и выберите другой вариант. Cookie также можно удалить или запретить в настройках браузера. Отключить Метрику на всех сайтах можно с помощью <a href="https://yandex.ru/support/metrica/general/opt-out.html" rel="noopener" target="_blank">блокировщика Яндекса</a>.</p></section>
+  <section class="card stack" style="gap:10px"><h2 class="h3">Кто обрабатывает данные</h2>
+    <p>${L.SELLER}, ИНН ${L.INN}, ${L.ADDRESS}. Вопросы и отзыв согласия — по почте <a href="mailto:${L.EMAIL}">${L.EMAIL}</a>. Подробнее — в <a href="https://patrikipab.ru/legal/#privacy" target="_blank" rel="noopener">Политике обработки персональных данных</a>.</p></section>
+</div>`;
+}

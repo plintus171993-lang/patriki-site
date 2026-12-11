@@ -5,7 +5,7 @@ import { store, mediaUrl } from './store.js';
 import { CONFIG } from './config.js';
 import { HERO_IMG } from './seed.js';
 import { qrSvg, qrPayload } from './loyalty.js';
-import { KINDS, pageTitle, METRIKA_ID, hoursText, VENUE_PAGES, galleryHtml, linksHtml, faqHtml } from './pages.js';
+import { KINDS, pageTitle, METRIKA_ID, hoursText, VENUE_PAGES, galleryHtml, linksHtml, faqHtml, cookiesPage } from './pages.js';
 // Яндекс Метрика: просмотры страниц при переходах без перезагрузки и цели (бронь, заказ, заявка)
 const metrika = (...a) => { try { window.ym?.(METRIKA_ID, ...a); } catch { /* блокировщик рекламы */ } };
 const goal = (name, params) => metrika('reachGoal', name, params);
@@ -200,6 +200,7 @@ function render(scroll = true) {
   else if (r === '/news') html = News();
   else if (r.startsWith('/news/')) html = NewsItem(r.slice(6));
   else if (r === '/contacts') html = Contacts();
+  else if (r === '/cookies') html = cookiesPage(CONFIG.LEGAL);
   else if (VENUE_PAGES.some((p) => r === '/' + p.slug)) html = VenuePage(VENUE_PAGES.find((p) => r === '/' + p.slug));
   else if (r === '/login') html = Login();
   else if (r === '/account') html = Account();

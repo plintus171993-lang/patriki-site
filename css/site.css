@@ -316,3 +316,14 @@ main#app { flex: 1; }
   .adm-row > .stack { flex-basis: calc(100% - 90px); }
   .adm-thumb { width: 64px; height: 64px; }
 }
+
+/* баннер согласия на cookie (src/template.html) */
+.ck { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1000; width: max-content; max-width: calc(100% - 20px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5); padding: 8px 8px 8px 16px; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--text-2); }
+.ck p { margin: 0; line-height: 1.35; }
+.ck-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.ck-btns button { min-height: 34px; border-radius: 9px; padding: 0 14px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--text); }
+.ck-btns button:hover { border-color: var(--muted); }
+.ck-btns .ok { background: var(--accent); border-color: var(--accent); color: #0E0E0D; }
+.ck-btns .ok:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
+@media (max-width: 680px) { .ck { left: 8px; right: 8px; transform: none; width: auto; max-width: none; bottom: 8px; padding: 8px 8px 8px 12px; gap: 10px; font-size: 12px; } .ck-btns button { padding: 0 10px; font-size: 12px; } }
+@media print { .ck { display: none; } }

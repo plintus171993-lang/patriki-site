@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../js/config.js';
 import { SEED_CATEGORIES, SEED_ITEMS, SEED_VENUES, HERO_IMG } from '../js/seed.js';
-import { SITE_URL, BRAND, KINDS, PAGES, VENUE_PAGES, hoursText, openingHoursLd, PHOTOS, galleryHtml, linksHtml, faqHtml, faqLd } from '../js/pages.js';
+import { SITE_URL, BRAND, KINDS, PAGES, VENUE_PAGES, hoursText, openingHoursLd, PHOTOS, galleryHtml, linksHtml, faqHtml, faqLd, cookiesPage } from '../js/pages.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OFFLINE = process.argv.includes('--offline');
@@ -201,6 +201,8 @@ function buildPages(D) {
     <section class="card stack"><span class="eyebrow">Продавец</span><span>${esc(L.SELLER)}, ИНН ${esc(L.INN)}</span><span>${esc(L.ADDRESS)}</span></section></div>`,
   [...venueLds, crumbs([['/contacts', 'Контакты']])]);
 
+  add('/cookies', cookiesPage(L), [crumbs([['/cookies', 'Политика cookie']])]);
+
   // служебные страницы: отдаём с кодом 200, но закрываем от индексации
   for (const p of ['/login', '/account', '/cart', '/checkout', '/admin']) add(p, '', []);
   return pages;
@@ -237,7 +239,7 @@ function write(rel, content) {
 
 const D = await loadData();
 const pages = buildPages(D);
-for (const dir of ['petrogradka', 'murino', 'menu', 'delivery', 'booking', 'events', 'news', 'contacts', 'login', 'account', 'cart', 'checkout']) rmSync(join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ['petrogradka', 'murino', 'menu', 'delivery', 'booking', 'events', 'news', 'contacts', 'login', 'account', 'cart', 'checkout', 'cookies']) rmSync(join(ROOT, dir), { recursive: true, force: true });
 for (const pg of pages) write(pg.path === '/' ? 'index.html' : pg.path.slice(1) + '/index.html', renderPage(pg));
 // 404.html: GitHub Pages отдаёт его на любой неизвестный адрес — /order/<id>/, /pay-test/<id>/ и опечатки
 write('404.html', renderPage({ path: '/404', title: 'Патрики Паб', desc: PAGES['/'].desc, noindex: true, main: '' }));
