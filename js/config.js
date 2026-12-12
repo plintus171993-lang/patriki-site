@@ -4,7 +4,7 @@
 // После создания проекта Supabase впишите сюда Project URL и anon public key.
 export const CONFIG = {
   // Своя база в России (компьютер в пабе за облачным сервером в Москве), с 12.12.2026
-  SUPABASE_URL: 'https://db.195-208-39-111.sslip.io',
+  SUPABASE_URL: 'https://db.patrikipab.ru',
   // Публичный (publishable) ключ — его можно хранить в приложении, права ограничены правилами базы
   SUPABASE_ANON_KEY: 'sb_publishable_PhI0d9qM0Hp7KrERGKHQfg_668fWJMv',
 
