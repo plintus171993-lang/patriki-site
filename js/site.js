@@ -888,7 +888,7 @@ function Contacts() {
       <div class="card stack" style="gap:6px"><span class="eyebrow">Telegram</span><a href="https://t.me/patriki_pub" target="_blank" rel="noopener" style="font-size:18px">${icon.tg} @patriki_pub</a><span class="muted small">Группа паба: ланчи, акции и трансляции. Вход на сайт — через бота <a href="https://t.me/PatrikiPubBot" target="_blank" rel="noopener">@PatrikiPubBot</a></span></div>
     </div>
     <section class="card stack" style="gap:6px"><span class="eyebrow">Продавец</span>
-      ${[['Продавец', L.SELLER], ['ИНН', L.INN], ['ОГРН', L.OGRN], ['Юридический адрес', L.ADDRESS]].filter(([, v]) => v).map(([k, v]) => `<div class="sum-row"><span class="muted">${k}</span><span style="text-align:right">${esc(v)}</span></div>`).join('')}
+      ${[['Продавец', L.SELLER], ['ИНН', L.INN], ['ОГРН', L.OGRN], ['Юридический адрес', L.ADDRESS], ['Номер в реестре операторов ПД', L.RKN_NUMBER]].filter(([, v]) => v).map(([k, v]) => `<div class="sum-row"><span class="muted">${k}</span><span style="text-align:right">${esc(v)}</span></div>`).join('')}
     </section>
   </div>`;
 }
