@@ -77,7 +77,7 @@ const photo = (url, cls = '', alt = '') => url
   : `<div class="photo ph ${cls}" aria-hidden="true"></div>`;
 const loader = (t = 'Загружаем…') => `<div class="pk-loader" role="status"><img src="/img/emblem.svg" alt=""><span>${esc(t)}</span></div>`;
 const LEGAL = 'https://patrikipab.ru/legal/';
-const doc = (hash, text) => `<a href="${LEGAL}#${hash}" target="_blank" rel="noopener">${text}</a>`;
+const doc = (hash, text) => `<a href="${hash === 'consent' ? LEGAL + 'consent/' : LEGAL + '#' + hash}" target="_blank" rel="noopener">${text}</a>`;
 
 /* ---------- состояние ---------- */
 const S = {
@@ -919,8 +919,8 @@ function Login() {
         ${v.test ? `<button type="button" class="btn btn-accent btn-block" data-act="in-call">${icon.phone} Позвонить</button>` : `<a class="btn btn-accent btn-block" href="tel:+${esc(n)}" data-act="in-call">${icon.phone} Позвонить</a>`}
         <p class="muted" id="in-wait" style="text-align:center;margin:0">${v.called ? 'Ждём ваш звонок…' : 'Номер действует 2 минуты'}</p>`}
       ${v.test ? '<p class="demo-banner">Тестовый режим: звонить не нужно — нажмите «Позвонить».</p>' : ''}
-      <div class="or-line"><span>или</span></div>
-      <button type="button" class="btn btn-ghost btn-block" data-act="tg-start">${icon.tg} Через Telegram</button></div></div>`;
+      ${CONFIG.TG_LOGIN ? `<div class="or-line"><span>или</span></div>
+      <button type="button" class="btn btn-ghost btn-block" data-act="tg-start">${icon.tg} Через Telegram</button>` : ''}</div></div>`;
   }
   return `<div class="wrap page"><div class="login-box">${head('Вход по номеру телефона')}
     <p style="text-align:center;color:var(--text-2);margin:0">Подтвердите номер — увидите баллы карты гостя, QR-код для бармена, свои брони и заказы. Аккаунт общий с приложением «Патрики Паб».</p>
@@ -929,9 +929,9 @@ function Login() {
       ${ConsentBox()}
       ${MarketingBox()}
       <p class="error" role="alert"></p>
-      <button type="button" class="btn btn-accent btn-block" data-act="tg-start">${icon.tg} Войти через Telegram</button>
-      <div class="or-line"><span>или</span></div>
-      <button type="submit" class="btn btn-ghost btn-block">${icon.phone} Подтвердить звонком</button>
+      ${CONFIG.TG_LOGIN ? `<button type="button" class="btn btn-accent btn-block" data-act="tg-start">${icon.tg} Войти через Telegram</button>
+      <div class="or-line"><span>или</span></div>` : ''}
+      <button type="submit" class="btn ${CONFIG.TG_LOGIN ? 'btn-ghost' : 'btn-accent'} btn-block">${icon.phone} Подтвердить звонком</button>
       <span class="muted small" style="text-align:center">Покажем номер — позвоните на него со своего телефона. Звонок бесплатный и сбросится сам.</span>
     </form></div></div>`;
 }
@@ -970,7 +970,7 @@ async function startIncoming(p10, errEl, btn) {
     S.verify = { ...S.verify, step: 'in', phone: p10, inId: r.id, number: r.number, test: !!r.test, called: false, failed: false, err: '', until: Date.now() + (r.timeout || 120) * 1000 };
     render();
   } catch (ex) {
-    if (errEl) errEl.textContent = ex.message || 'Не получилось. Попробуйте через Telegram'; else toast(ex.message || 'Не получилось', 4000);
+    if (errEl) errEl.textContent = ex.message || 'Не получилось. Попробуйте ещё раз'; else toast(ex.message || 'Не получилось', 4000);
     if (btn) { btn.disabled = false; btn.textContent = 'Подтвердить звонком'; }
   }
 }
