@@ -885,7 +885,7 @@ function Contacts() {
     <div class="grid g3">
       <div class="card stack" style="gap:6px"><span class="eyebrow">Бронь и банкеты</span><a href="tel:+79633027595" style="font-family:var(--display);font-size:24px;text-decoration:none">+7 963 302-75-95</a><span class="muted small">Ответим на вопросы о брони, доставке и мероприятиях</span></div>
       <div class="card stack" style="gap:6px"><span class="eyebrow">Почта</span><a href="mailto:${esc(L.EMAIL)}" style="font-size:18px">${esc(L.EMAIL)}</a><span class="muted small">Предложения, претензии и запросы по персональным данным</span></div>
-      <div class="card stack" style="gap:6px"><span class="eyebrow">Telegram</span><a href="https://t.me/patriki_pub" target="_blank" rel="noopener" style="font-size:18px">${icon.tg} @patriki_pub</a><span class="muted small">Группа паба: ланчи, акции и трансляции. Вход на сайт — через бота <a href="https://t.me/PatrikiPubBot" target="_blank" rel="noopener">@PatrikiPubBot</a></span></div>
+      <div class="card stack" style="gap:6px"><span class="eyebrow">Telegram</span><a href="https://t.me/patriki_pub" target="_blank" rel="noopener" style="font-size:18px">${icon.tg} @patriki_pub</a><span class="muted small">Группа паба: ланчи, акции и трансляции.</span></div>
     </div>
     <section class="card stack" style="gap:6px"><span class="eyebrow">Продавец</span>
       ${[['Продавец', L.SELLER], ['ИНН', L.INN], ['ОГРН', L.OGRN], ['Юридический адрес', L.ADDRESS], ['Номер в реестре операторов ПД', L.RKN_NUMBER]].filter(([, v]) => v).map(([k, v]) => `<div class="sum-row"><span class="muted">${k}</span><span style="text-align:right">${esc(v)}</span></div>`).join('')}
@@ -919,8 +919,8 @@ function Login() {
         ${v.test ? `<button type="button" class="btn btn-accent btn-block" data-act="in-call">${icon.phone} Позвонить</button>` : `<a class="btn btn-accent btn-block" href="tel:+${esc(n)}" data-act="in-call">${icon.phone} Позвонить</a>`}
         <p class="muted" id="in-wait" style="text-align:center;margin:0">${v.called ? 'Ждём ваш звонок…' : 'Номер действует 2 минуты'}</p>`}
       ${v.test ? '<p class="demo-banner">Тестовый режим: звонить не нужно — нажмите «Позвонить».</p>' : ''}
-      <div class="or-line"><span>или</span></div>
-      <button type="button" class="btn btn-ghost btn-block" data-act="tg-start">${icon.tg} Через Telegram</button></div></div>`;
+      ${CONFIG.TG_LOGIN ? `<div class="or-line"><span>или</span></div>
+      <button type="button" class="btn btn-ghost btn-block" data-act="tg-start">${icon.tg} Через Telegram</button>` : ''}</div></div>`;
   }
   return `<div class="wrap page"><div class="login-box">${head('Вход по номеру телефона')}
     <p style="text-align:center;color:var(--text-2);margin:0">Подтвердите номер — увидите баллы карты гостя, QR-код для бармена, свои брони и заказы. Аккаунт общий с приложением «Патрики Паб».</p>
@@ -929,9 +929,9 @@ function Login() {
       ${ConsentBox()}
       ${MarketingBox()}
       <p class="error" role="alert"></p>
-      <button type="button" class="btn btn-accent btn-block" data-act="tg-start">${icon.tg} Войти через Telegram</button>
-      <div class="or-line"><span>или</span></div>
-      <button type="submit" class="btn btn-ghost btn-block">${icon.phone} Подтвердить звонком</button>
+      ${CONFIG.TG_LOGIN ? `<button type="button" class="btn btn-accent btn-block" data-act="tg-start">${icon.tg} Войти через Telegram</button>
+      <div class="or-line"><span>или</span></div>` : ''}
+      <button type="submit" class="btn ${CONFIG.TG_LOGIN ? 'btn-ghost' : 'btn-accent'} btn-block">${icon.phone} Подтвердить звонком</button>
       <span class="muted small" style="text-align:center">Покажем номер — позвоните на него со своего телефона. Звонок бесплатный и сбросится сам.</span>
     </form></div></div>`;
 }
@@ -970,7 +970,7 @@ async function startIncoming(p10, errEl, btn) {
     S.verify = { ...S.verify, step: 'in', phone: p10, inId: r.id, number: r.number, test: !!r.test, called: false, failed: false, err: '', until: Date.now() + (r.timeout || 120) * 1000 };
     render();
   } catch (ex) {
-    if (errEl) errEl.textContent = ex.message || 'Не получилось. Попробуйте через Telegram'; else toast(ex.message || 'Не получилось', 4000);
+    if (errEl) errEl.textContent = ex.message || 'Не получилось. Попробуйте ещё раз'; else toast(ex.message || 'Не получилось', 4000);
     if (btn) { btn.disabled = false; btn.textContent = 'Подтвердить звонком'; }
   }
 }
