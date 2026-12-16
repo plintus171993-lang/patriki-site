@@ -77,7 +77,7 @@ const photo = (url, cls = '', alt = '') => url
   : `<div class="photo ph ${cls}" aria-hidden="true"></div>`;
 const loader = (t = 'Загружаем…') => `<div class="pk-loader" role="status"><img src="/img/emblem.svg" alt=""><span>${esc(t)}</span></div>`;
 const LEGAL = 'https://patrikipab.ru/legal/';
-const doc = (hash, text) => `<a href="${LEGAL}#${hash}" target="_blank" rel="noopener">${text}</a>`;
+const doc = (hash, text) => `<a href="${hash === 'consent' ? LEGAL + 'consent/' : LEGAL + '#' + hash}" target="_blank" rel="noopener">${text}</a>`;
 
 /* ---------- состояние ---------- */
 const S = {
