@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-11-25 15:37">
+<yml_catalog date="2026-12-17 21:05">
   <shop>
     <name>Патрики Паб</name>
     <company>ООО «ПАТРИККИ ПАБ»</company>
@@ -30,6 +30,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>1</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-1.jpg</picture>
+        <description>Состав: Куриные крылья, соус барбекю, масло сливочное или спред, чесночное масло, картофель фри, огурцы маринованные, кунжут. Выход: 420 г</description>
       </offer>
       <offer id="m-seed-2">
         <name>Скумбрия нашего копчения</name>
@@ -46,7 +47,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>1</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-3.jpg</picture>
-        <description>Выход: 370 г</description>
+        <description>Состав: Брискет собственного копчения, картофель, соус барбекю, маринованный лук, перец халапеньо, огурцы маринованные. Выход: 405 г</description>
       </offer>
       <offer id="m-seed-4">
         <name>Полкило шавермы с брискетом</name>
@@ -55,7 +56,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>1</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-4.jpg</picture>
-        <description>Выход: 500 г</description>
+        <description>Состав: Лаваш на шаверму, айсберг, ромейн, огурцы, томаты, огурцы маринованные, маринованный лук, брискет собственного копчения, соус на шаверму, картофель фри. Выход: 540 г</description>
       </offer>
       <offer id="m-seed-5">
         <name>Классический бургер с говяжьей котлетой</name>
@@ -64,7 +65,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>2</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-5.jpg</picture>
-        <description>Выход: 500 г</description>
+        <description>Состав: Булочка картофельная, котлета для бургера, сыр чеддер, огурцы маринованные, айсберг, бекон, соус для бургеров, маринованный лук, лук жареный во фритюре. Выход: 503 г</description>
       </offer>
       <offer id="m-seed-6">
         <name>Бургер «Сырный Патрик» с говяжьей и сырной котлетой</name>
@@ -73,7 +74,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>2</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-6.jpg</picture>
-        <description>Выход: 500 г</description>
+        <description>Состав: Булочка картофельная, котлета для бургера, сыр чеддер, огурцы маринованные, айсберг, бекон, соус для бургеров, лук жареный во фритюре, сырная котлета, соус чеддер, соус грибной. Выход: 621 г</description>
       </offer>
       <offer id="m-seed-7">
         <name>Бургер «Патрики» с брискетом</name>
@@ -82,7 +83,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>2</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-7.jpg</picture>
-        <description>Выход: 500 г</description>
+        <description>Состав: Булочка картофельная, котлета для бургера, сыр чеддер, брискет собственного копчения, огурцы маринованные, айсберг, бекон, соус для бургеров, маринованный лук, лук жареный во фритюре, соус барбекю, перец халапеньо. Выход: 583 г</description>
       </offer>
       <offer id="m-seed-8">
         <name>Цезарь</name>
@@ -91,7 +92,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>3</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-8.jpg</picture>
-        <description>Выход: 260 г</description>
+        <description>Состав: Филе курицы, ромейн, айсберг, соус цезарь (айоли), томаты черри, яйцо перепелиное, сыр пармезан, хлеб чиабатта. Выход: 235 г</description>
       </offer>
       <offer id="m-seed-9">
         <name>Тёплый салат с баклажаном и сыром</name>
@@ -100,7 +101,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>3</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-9.jpg</picture>
-        <description>Выход: 290 г</description>
+        <description>Состав: Баклажан фри, творожный сыр, соус сладкий чили, соус терияки, томаты черри, айсберг, ромейн, масло трюфельное, крахмал картофельный. Выход: 263 г</description>
       </offer>
       <offer id="m-seed-10">
         <name>Тёплый салат с фланк-стейком</name>
@@ -109,7 +110,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>3</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-10.jpg</picture>
-        <description>Выход: 290 г</description>
+        <description>Состав: Ромейн, айсберг, молодой картофель, томаты черри, фланк-стейк, соус для мясного салата. Выход: 180 г</description>
       </offer>
       <offer id="m-seed-11">
         <name>Сало домашнее</name>
@@ -118,6 +119,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>4</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-11.jpg</picture>
+        <description>Состав: Сало по-домашнему, булочка мини ржаная, хрен сливочный, горчица. Выход: 180 г</description>
       </offer>
       <offer id="m-seed-17">
         <name>Уши свиные</name>
@@ -126,6 +128,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>4</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-17.jpg</picture>
+        <description>Состав: Свиные уши, соус соевый, рыбный соус, кунжутное масло, кунжут, зелень. Выход: 114 г</description>
       </offer>
       <offer id="m-seed-18">
         <name>Луковые кольца</name>
@@ -134,6 +137,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-18.jpg</picture>
+        <description>Состав: Луковые кольца, соус для бургеров, чесночное масло, микс специи. Выход: 193 г</description>
       </offer>
       <offer id="m-seed-19">
         <name>Кольца кальмара</name>
@@ -142,6 +146,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-19.jpg</picture>
+        <description>Состав: Кальмар кольца в панировке, устричный соус, зелень. Выход: 231 г</description>
       </offer>
       <offer id="m-seed-20">
         <name>Гренки чесночные с пармезаном</name>
@@ -150,6 +155,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-20.jpg</picture>
+        <description>Состав: Хлеб для гренок, микс специи, чесночное масло, сыр пармезан, соус томатный. Выход: 191 г</description>
       </offer>
       <offer id="m-seed-21">
         <name>Сырные палочки моцарелла</name>
@@ -158,6 +164,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-21.jpg</picture>
+        <description>Состав: Сырные палочки (моцарелла или чеддер), брусничный соус, сыр пармезан. Выход: 195 г</description>
       </offer>
       <offer id="m-seed-22">
         <name>Креветки васаби</name>
@@ -166,6 +173,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-22.jpg</picture>
+        <description>Состав: Креветки в панировке, васаби. Выход: 170 г</description>
       </offer>
       <offer id="m-seed-23">
         <name>Картофель фри с пармезаном</name>
@@ -174,6 +182,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-23.jpg</picture>
+        <description>Состав: Картофель фри, сыр пармезан, чесночное масло, микс специи. Выход: 178 г</description>
       </offer>
       <offer id="m-seed-24">
         <name>Фиш энд чипс</name>
@@ -182,6 +191,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-24.jpg</picture>
+        <description>Состав: Треска, кляр, картофель фри, соус для бургеров, горошек консервированный. Выход: 295 г</description>
       </offer>
       <offer id="m-seed-25">
         <name>Варёные пивные креветки</name>
@@ -190,6 +200,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-25.jpg</picture>
+        <description>Состав: Креветки с панцирем, лимон. Выход: 128 г</description>
       </offer>
       <offer id="m-seed-27">
         <name>Хлебная корзина</name>
@@ -198,6 +209,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>5</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-27.jpg</picture>
+        <description>Состав: Хлеб чиабатта, булочка мини ржаная, масло сливочное или спред. Выход: 170 г</description>
       </offer>
       <offer id="m-seed-28">
         <name>Борщ с техасским брискетом</name>
@@ -206,7 +218,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>6</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-28.jpg</picture>
-        <description>Выход: 450 г</description>
+        <description>Состав: Борщ, булочка мини ржаная, брискет собственного копчения, сметана, сало по-домашнему, зелень. Выход: 516 г</description>
       </offer>
       <offer id="m-seed-29">
         <name>Солянка сборная мясная</name>
@@ -215,7 +227,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>6</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-29.jpg</picture>
-        <description>Выход: 420 г</description>
+        <description>Состав: Солянка, сметана, булочка мини ржаная, лимон, зелень. Выход: 466 г</description>
       </offer>
       <offer id="m-seed-30">
         <name>Стейк дня</name>
@@ -224,7 +236,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>7</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-30.jpg</picture>
-        <description>Какой сегодня — уточним при звонке</description>
+        <description>Какой сегодня — уточним при звонке. Состав: Фланк-стейк. Выход: 230 г</description>
       </offer>
       <offer id="m-seed-31">
         <name>Колбаски свиные с сыром</name>
@@ -233,6 +245,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>8</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-31.jpg</picture>
+        <description>Состав: Колбаски краинские свиные, бигус, запечённый картофель, зелень, соус для бургеров. Выход: 413 г</description>
       </offer>
       <offer id="m-seed-32">
         <name>Колбаски куриные</name>
@@ -241,6 +254,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>8</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-32.jpg</picture>
+        <description>Состав: Колбаски куриные, бигус, запечённый картофель, зелень, соус для бургеров. Выход: 353 г</description>
       </offer>
       <offer id="m-seed-33">
         <name>Колбаски говяжьи</name>
@@ -249,6 +263,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>8</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-33.jpg</picture>
+        <description>Состав: Колбаски говяжьи, запечённый картофель, бигус, соус для бургеров, зелень. Выход: 343 г</description>
       </offer>
       <offer id="m-seed-34">
         <name>Рёбра свиные с коул слоу</name>
@@ -257,7 +272,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>9</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-34.jpg</picture>
-        <description>Выход: 310 г</description>
+        <description>Состав: Ребрышки свиные, коул слоу, соус барбекю. Выход: 410 г</description>
       </offer>
       <offer id="m-seed-35">
         <name>Ирландские драники с котлетой</name>
@@ -266,7 +281,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>9</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-35.jpg</picture>
-        <description>Выход: 420 г</description>
+        <description>Состав: Котлета для бургера, хашбрауны, соус чеддер, сыр чеддер, сливки, бекон, коул слоу, лук жареный во фритюре. Выход: 445 г</description>
       </offer>
       <offer id="m-seed-36">
         <name>Шницель австрийский</name>
@@ -275,6 +290,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>9</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-36.jpg</picture>
+        <description>Состав: Шницель свиной, картофельные дольки, соус грибной, капуста квашеная, масло сливочное или спред, масло трюфельное. Выход: 333 г</description>
       </offer>
       <offer id="m-seed-37">
         <name>Щёки телячьи с картофельным пюре и жареным луком</name>
@@ -283,6 +299,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>9</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-37.jpg</picture>
+        <description>Состав: Щеки, пюре к щекам, лук фри, зелень, луковые кольца. Выход: 304 г</description>
       </offer>
       <offer id="m-seed-38">
         <name>Пельмени ручной лепки со свининой</name>
@@ -291,6 +308,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>10</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-38.jpg</picture>
+        <description>Выход: 190 г</description>
       </offer>
       <offer id="m-seed-39">
         <name>Пельмени ручной лепки с говядиной и копчёным сыром</name>
@@ -299,6 +317,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>10</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-39.jpg</picture>
+        <description>Выход: 190 г</description>
       </offer>
       <offer id="m-seed-40">
         <name>Пельмени ручной лепки: баранина, свинина, говядина</name>
@@ -315,6 +334,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>11</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-42.jpg</picture>
+        <description>Состав: Сыр чечил или паутинка, сыр бочонок копченый. Выход: 90 г</description>
       </offer>
       <offer id="m-seed-43">
         <name>Сыровяленый микс</name>
@@ -323,6 +343,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>11</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-43.jpg</picture>
+        <description>Состав: Мясо вяленое курицы, мясо вяленое свинины, сыр чечил или паутинка, мясо вяленое говядины. Выход: 120 г</description>
       </offer>
       <offer id="m-seed-44">
         <name>Микс закусок к пиву</name>
@@ -331,6 +352,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>11</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-44.jpg</picture>
+        <description>Состав: Пельмени, кальмар кольца в панировке, луковые кольца, сырные палочки (моцарелла или чеддер), картофельные дольки, хлеб для гренок, соус барбекю, устричный соус, соус для бургеров. Выход: 625 г</description>
       </offer>
       <offer id="m-seed-45">
         <name>Микс колбас с коул слоу и соусом</name>
@@ -339,6 +361,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>11</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/seed-45.jpg</picture>
+        <description>Состав: Колбаски говяжьи, колбаски краинские свиные, колбаски куриные, запечённый картофель, соус барбекю, соус для бургеров, коул слоу. Выход: 825 г</description>
       </offer>
       <offer id="m-aea683ee-fe7b-4f1d-ad30-23aeea066a17">
         <name>Монгольский суп с бараниной</name>
@@ -347,6 +370,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>6</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/aea683ee-fe7b-4f1d-ad30-23aeea066a17.jpg</picture>
+        <description>Состав: Бульон с бараниной, булочка мини ржаная, лапша фунчоза, фарш из баранины. Выход: 370 г</description>
       </offer>
       <offer id="m-50056c1b-892e-4643-9af8-00bfeb3d334f">
         <name>Картофель жареный с грибами и свиной колбаской</name>
@@ -355,6 +379,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>9</categoryId>
         <picture>https://raw.githubusercontent.com/plintus171993-lang/patriki-site/main/img/menu/50056c1b-892e-4643-9af8-00bfeb3d334f.jpg</picture>
+        <description>Состав: Картофель, колбаски краинские свиные, лисички жареные, сыр моцарелла, сыр чеддер. Выход: 375 г</description>
       </offer>
       <offer id="m-8a92cb54-a511-4861-a23b-90f26b16e924">
         <name>Томленая баранина со шницелем из баклажана</name>
