@@ -18,6 +18,13 @@
       "from": true
     }
   },
+  "_murino": "Карточка Мурино в Яндексе (фид yandex-murino.yml): exclude — id позиций, которых в Мурино нет; edit — правки по id.",
+  "murino": {
+    "exclude": ["lunch"],
+    "edit": {
+      "svc-corporate": { "desc": "Корпоративы и праздники: подберём меню под вашу компанию. Стоимость от 9 900 ₽." }
+    }
+  },
   "items": [
     {
       "id": "lunch",

@@ -86,10 +86,11 @@ for (const it of items) {
   if (pre && !name.toLowerCase().startsWith(pre.toLowerCase().split(' ')[0])) name = `${pre} ${lowerFirst(name)}`;
   const desc = [it.description, it.composition && `Состав: ${it.composition}`, it.weight && `Выход: ${it.weight}`].filter(Boolean).join('. ');
   const hidden = it.available === false || (Array.isArray(it.stop_in) && it.stop_in.includes('petrogradka'));
-  offers.push({ id: `m-${it.id}`, name, price: it.price, cat, desc, picture: photo[it.id], hidden });
+  const hiddenMurino = it.available === false || (Array.isArray(it.stop_in) && it.stop_in.includes('murino'));
+  offers.push({ id: `m-${it.id}`, name, price: it.price, cat, desc, picture: photo[it.id], hidden, hiddenMurino });
 }
 for (const x of EXTRA.items || []) {
-  offers.push({ id: x.id, name: x.name, price: x.price, cat: x.category, desc: x.description || '', picture: x.picture, hidden: !!x.hidden });
+  offers.push({ id: x.id, name: x.name, price: x.price, cat: x.category, desc: x.description || '', picture: x.picture, hidden: !!x.hidden, hiddenMurino: !!x.hidden });
 }
 for (const o of offers) catId(o.cat);
 
@@ -100,7 +101,7 @@ const render = (list) => `<?xml version="1.0" encoding="UTF-8"?>
     <company>ООО «ПАТРИККИ ПАБ»</company>
     <currencies><currency id="RUB" rate="1"/></currencies>
     <categories>
-${[...catIds].map(([n, i]) => `      <category id="${i}">${xml(n)}</category>`).join('\n')}
+${[...catIds].filter(([n]) => list.some((o) => o.cat === n)).map(([n, i]) => `      <category id="${i}">${xml(n)}</category>`).join('\n')}
     </categories>
     <offers>
 ${list.map((o) => `      <offer id="${xml(o.id)}"${o.hidden ? ' available="unknown"' : ''}>
@@ -133,3 +134,11 @@ const gis2 = EXTRA.gis2 || {};
 const gisOffers = offers.filter((o) => !o.hidden).map((o) => (gis2[o.name] ? { ...o, ...gis2[o.name] } : o));
 save('2gis.yml', render(gisOffers));
 console.log(`2gis.yml: правки для ${Object.keys(gis2).filter((n) => offers.some((o) => o.name === n)).length} позиций`);
+
+// Мурино: свой фид для карточки Яндекса (Товары и услуги → Источник → YML → .../yandex-murino.yml).
+// То же меню, но стоп-лист Мурино; EXTRA.murino.exclude — id позиций, которых в Мурино нет, EXTRA.murino.edit — правки по id.
+const mur = EXTRA.murino || {};
+const murOffers = offers.filter((o) => !(mur.exclude || []).includes(o.id))
+  .map((o) => ({ ...o, hidden: o.hiddenMurino, ...(mur.edit?.[o.id] || {}) }));
+save('yandex-murino.yml', render(murOffers));
+console.log(`yandex-murino.yml: ${murOffers.length} позиций`);
