@@ -5,7 +5,7 @@ import { store, mediaUrl } from './store.js';
 import { CONFIG } from './config.js';
 import { HERO_IMG } from './seed.js';
 import { qrSvg, qrPayload } from './loyalty.js';
-import { KINDS, pageTitle, METRIKA_ID, hoursText, VENUE_PAGES, galleryHtml, linksHtml, faqHtml, cookiesPage } from './pages.js';
+import { KINDS, pageTitle, METRIKA_ID, hoursText, delivers, VENUE_PAGES, galleryHtml, linksHtml, faqHtml, cookiesPage } from './pages.js';
 // Яндекс Метрика: просмотры страниц при переходах без перезагрузки и цели (бронь, заказ, заявка)
 const metrika = (...a) => { try { window.ym?.(METRIKA_ID, ...a); } catch { /* блокировщик рекламы */ } };
 const goal = (name, params) => metrika('reachGoal', name, params);
@@ -355,10 +355,10 @@ function loyText() {
   if (tiers) return `Возвращаем ${tiers[0].pct}–${tiers[tiers.length - 1].pct}% баллами. Вход по номеру телефона — баланс и QR-код прямо на сайте.`;
   return 'Копите баллы с каждого заказа и визита. Вход по номеру телефона — баланс и QR-код прямо на сайте.';
 }
-// Точки на Яндекс Картах: Петроградка — карточка организации «Патрики Паб», Мурино — дом (паб ещё не на картах)
+// Точки на Яндекс Картах: Петроградка — карточка организации «Патрики Паб», Мурино — карточка организации
 const MAPS = {
   petrogradka: { oid: '13394987565', ll: '30.314997,59.937374', link: 'https://yandex.ru/maps/org/patriki_pab/13394987565/' },
-  murino: { ll: '30.438668,60.060173', link: 'https://yandex.ru/maps/?pt=30.438668,60.060173&z=17&l=map' },
+  murino: { oid: '218942949339', ll: '30.438668,60.060173', link: 'https://yandex.ru/maps/org/patriki_pab/218942949339/' },
 };
 function mapSrc(v) {
   const m = MAPS[v.id];
@@ -371,7 +371,7 @@ function VenueCard(v, map = true) {
   return `<article class="card venue-card">
     <div class="between"><a class="h3" href="/${esc(v.id)}/" style="text-decoration:none;color:inherit">${esc(v.name)}</a>${v.accepting === false ? '<span class="pill gold">скоро открытие</span>' : '<span class="pill ok">открыто</span>'}</div>
     <span style="color:var(--text-2)">${icon.pin} ${esc(v.address)}</span>
-    <span class="muted small">${esc(hoursText(v))}${v.zone && v.accepting !== false ? ` · доставка: ${esc(v.zone)}` : ''}</span>
+    <span class="muted small">${esc(hoursText(v))}${v.zone && delivers(v) ? ` · доставка: ${esc(v.zone)}` : ''}</span>
     ${map ? `<div class="map"><iframe loading="lazy" title="Карта: ${esc(v.name)}" src="${esc(mapSrc(v))}"></iframe></div>` : ''}
     <div class="row">
       ${v.phone ? `<a class="btn btn-ghost btn-sm" href="${telHref(v.phone)}">${icon.phone} ${esc(v.phone)}</a>` : ''}
@@ -393,7 +393,7 @@ function MenuPage(delivery) {
       <div class="stack" style="gap:8px"><span class="eyebrow accent">${delivery ? 'Доставка' : 'Меню паба'}</span>
         <h1 class="h1">${delivery ? 'Доставка из паба' : 'Меню'}</h1>
         <p class="lead">${delivery
-          ? `Привезём горячим примерно за ${esc(v.eta_minutes || 45)} минут. ${v.delivery_fee ? `Доставка ${rub(v.delivery_fee)}` : 'Доставка бесплатная'}${v.min_order ? `, заказ от ${rub(v.min_order)}` : ''}. Еда и безалкогольные напитки — алкоголь по закону продаём только в зале.`
+          ? !delivers(v) ? `Из паба «${esc(v.name)}» доставки пока нет — ждём вас в зале.` : `Привезём горячим примерно за ${esc(v.eta_minutes || 45)} минут. ${v.delivery_fee ? `Доставка ${rub(v.delivery_fee)}` : 'Доставка бесплатная'}${v.min_order ? `, заказ от ${rub(v.min_order)}` : ''}. Еда и безалкогольные напитки — алкоголь по закону продаём только в зале.`
           : 'Блюда из смокера, бургеры, закуски к пиву и горячее. Все позиции можно заказать с доставкой или попробовать в пабе.'}</p></div>
       ${VenueSwitch(delivery ? 'Откуда везём' : 'Меню и наличие в пабе')}
     </div>
@@ -426,7 +426,7 @@ function Cart() {
         <div class="sum-row"><span>Блюда</span><span>${rub(cartSum())}</span></div>
         <div class="sum-row"><span>Доставка</span><span>${v.delivery_fee ? rub(v.delivery_fee) : 'бесплатно'}</span></div>
         <div class="total"><span class="h3">Итого</span><b>${rub(cartSum() + (v.delivery_fee || 0))}</b></div>
-        ${v.accepting === false ? `<span class="error">«${esc(v.name)}» пока не принимает заказы — выберите другой паб</span>` : v.min_order && cartSum() < v.min_order ? `<span class="error">Минимальный заказ — ${rub(v.min_order)}</span>` : ''}
+        ${v.accepting === false ? `<span class="error">«${esc(v.name)}» пока не принимает заказы — выберите другой паб</span>` : !delivers(v) ? `<span class="error">Из паба «${esc(v.name)}» доставки пока нет — выберите другой паб</span>` : v.min_order && cartSum() < v.min_order ? `<span class="error">Минимальный заказ — ${rub(v.min_order)}</span>` : ''}
         <a class="btn btn-accent btn-block" href="/checkout/" ${canOrder() ? '' : 'aria-disabled="true" style="pointer-events:none;opacity:.45"'}>Оформить заказ</a>
       </aside>
     </div></div>`;
@@ -867,11 +867,11 @@ function VenuePage(p) {
   const soon = v.accepting === false;
   return `<div class="wrap page">
     <div class="stack" style="gap:8px"><span class="eyebrow accent">${esc(p.eyebrow)}</span><h1 class="h1">${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div>
-    <div class="row">${soon ? '<a class="btn btn-accent" href="/events/">Заявка на праздник после открытия</a>' : '<a class="btn btn-accent" href="/booking/">Забронировать стол</a><a class="btn btn-outline" href="/delivery/">Заказать доставку</a>'}<a class="btn btn-ghost" href="/events/">Банкеты и аренда</a></div>
+    <div class="row">${soon ? '<a class="btn btn-accent" href="/events/">Заявка на праздник после открытия</a>' : '<a class="btn btn-accent" href="/booking/">Забронировать стол</a>'}${delivers(v) ? '<a class="btn btn-outline" href="/delivery/">Заказать доставку</a>' : ''}<a class="btn btn-ghost" href="/events/">Банкеты и аренда</a></div>
     <div class="grid g2" style="align-items:start">${VenueCard(v, true)}<div class="stack" style="gap:12px">${p.text.map((t) => `<p style="margin:0;color:var(--text-2)">${esc(t)}</p>`).join('')}${linksHtml(p.links, esc)}</div></div>
     ${galleryHtml(p.photos, esc)}
     ${hits.length ? `<section class="stack" style="gap:18px"><div class="sec-head"><h2 class="h2">Хиты из смокера</h2><a href="/menu/">Всё меню →</a></div><div class="dishes">${hits.map(Dish).join('')}</div></section>` : ''}
-    <section class="stack" style="gap:10px"><h2 class="h3">Праздник ${soon ? 'в Мурино' : 'на Петроградке'}</h2>
+    <section class="stack" style="gap:10px"><h2 class="h3">Праздник ${v.id === 'murino' ? 'в Мурино' : 'на Петроградке'}</h2>
       <div class="row">${KINDS.map((k) => `<a class="tag" href="/events/${k.id}/" style="text-decoration:none">${k.em} ${esc(k.title)}</a>`).join('')}</div></section>
   </div>`;
 }
