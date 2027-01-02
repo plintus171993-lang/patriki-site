@@ -97,7 +97,7 @@ export const SEED_VENUES = [
   },
   {
     id: 'murino', name: 'Мурино', address: 'Екатерининская ул., 16/5',
-    zone: 'Мурино', phone: '+7 963 302-75-95', hours: '12:00–01:00',
+    zone: 'Мурино', phone: '+7 911 211-01-97', hours: '12:00–01:00',
     delivery_fee: 0, min_order: 0, eta_minutes: 45, accepting: false, pay_online: false, sort: 2,
   },
 ];
